@@ -5,7 +5,8 @@
     "repository": "https://github.com/fengari-lua/fengari-web.git",
     "contributors": [
         "Benoit Giannangeli <giann008@gmail.com>",
-        "Daurnimator <quae@daurnimator.com>"
+        "Daurnimator <quae@daurnimator.com>",
+        "Dave Roberts <d.roberts@ctrlo.com>"
     ],
     "license": "MIT",
     "bugs": {
@@ -14,69 +15,23 @@
     "homepage": "https://github.com/fengari-lua/fengari-web#readme",
     "main": "dist/fengari-web.bundle.js",
     "dependencies": {
-        "fengari": "^0.1.4",
-        "fengari-interop": "^0.1"
+        "fengari": "^0.1.5",
+        "fengari-interop": "^0.1.4"
     },
     "devDependencies": {
-        "@babel/core": "^7.1.6",
-        "@babel/preset-env": "^7.1.6",
-        "babel-loader": "^8.0.4",
-        "eslint": "^5.9.0",
-        "webpack": "^4.25.1",
-        "webpack-cli": "^3.1.2"
+        "@babel/core": "^7.28.5",
+        "@babel/preset-env": "^7.28.5",
+        "@eslint/js": "^9.39.1",
+        "babel-loader": "^10.0.0",
+        "eslint": "^9.39.1",
+        "globals": "^16.5.0",
+        "webpack": "^5.103.0",
+        "webpack-cli": "^6.0.1"
     },
     "scripts": {
-        "build": "webpack -p",
+        "build": "webpack --mode production",
         "lint": "eslint webpack.config.js src/",
         "prepare": "npm run build",
         "prepublishOnly": "git diff-index --quiet --cached HEAD -- && npm run lint"
-    },
-    "eslintConfig": {
-        "env": {
-            "browser": true,
-            "worker": true,
-            "es6": true
-        },
-        "extends": "eslint:recommended",
-        "parserOptions": {
-            "sourceType": "module"
-        },
-        "rules": {
-            "indent": [
-                "error",
-                "tab",
-                {
-                    "SwitchCase": 1
-                }
-            ],
-            "linebreak-style": [
-                "error",
-                "unix"
-            ],
-            "no-console": 0,
-            "no-unused-vars": [
-                2,
-                {
-                    "args": "none"
-                }
-            ],
-            "semi": [
-                "error",
-                "always"
-            ]
-        },
-        "overrides": [
-            {
-                "files": [
-                    "webpack.config.js"
-                ],
-                "env": {
-                    "node": true
-                },
-                "parserOptions": {
-                    "sourceType": "script"
-                }
-            }
-        ]
     }
 }
